@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Pink Bubble | Technical Presentation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@300;400;700&family=Ubuntu+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-pink: #ff66c4;
+            --bg-dark: #1a1a1a;
+            --code-bg: #2d2d2d;
+            --text-light: #f8f8f2;
+            --highlight-cyan: #00e0e0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        /* Remark Slide Styling */
+        .remark-slide-content {
+            padding: 2em 4em;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-size: 24px;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-pink);
+            margin-bottom: 0.5em;
+        }
+
+        /* Technical Blocks (Reveal-style) */
+        .remark-code, .remark-inline-code {
+            font-family: 'Ubuntu Mono', monospace;
+            background: var(--code-bg) !important;
+            border-left: 4px solid var(--primary-pink);
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        /* Layout Helpers */
+        .columns { display: flex; gap: 30px; align-items: start; }
+        .column { flex: 1; }
+
+        /* Image styling */
+        .screenshot-frame {
+            border: 2px solid var(--primary-pink);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            background: var(--code-bg);
+            margin-top: 10px;
+        }
+
+        .browser-bar {
+            background: #333;
+            padding: 8px;
+            display: flex;
+            gap: 5px;
+        }
+
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: #555; }
+
+        /* Bullet points style */
+        ul li { margin-bottom: 15px; }
+        strong { color: var(--primary-pink); }
+    </style>
+</head>
+<body>
+
+<textarea id="source">
+
+class: center, middle
+
+# Pink Bubble: Technical Deep Dive
+### Architecture, Framework Integration & State Management
+Candidate: **Elena Luca**
+
+---
+
+## 1. Architectural Strategy: The Grid
+
+Rather than using fixed layouts, the site relies on a **mobile-first responsive strategy** using the Bootstrap 12-column grid.
+
+* **Implementation**: Nested `row` and `col` containers to manage vertical and horizontal alignment.
+* **Decision**: Used specific breakpoints (`col-6 col-md-4 col-lg-3`) to balance density and readability on different screens.
+* **The "How"**: This allows the browser to recalculate the layout on-the-fly without extra JS intervention.
+
+---
+
+## 2. State Management & Persistence
+
+The application logic manages the **Shopping Cart State** by handling data flows between the UI and storage.
+
+* **Data Handling**: A global `cart` array acts as the "Single Source of Truth" for the inventory.
+* **Persistence**: Implementation of `localStorage` to preserve user data across browser sessions.
+* **Serialization**: Data is processed via `JSON.stringify()` to bridge the gap between JS objects and string storage.
+
+---
+
+## 3. Dynamic UI Rendering Logic
+
+To synchronize the interface with the underlying data, the system uses a **Re-rendering Pipeline**:
+
+```javascript
+function updateCartUI() {
+    // 1. Clear the current DOM container
+    cartItemsList.innerHTML = ''; 
+    // 2. Iterate through the state array
+    cart.forEach((item, index) => {
+        // 3. Inject dynamic HTML fragments
+        renderItem(item, index);
+    });
+}
+---
+
+## 4. Technical Challenges & Solutions
+.columns[ .column[
+
+* ** State Synchronization**: Centralized the updateCartUI() logic to ensure all UI components stay updated in real-time.
+
+* **DOM Optimization**: Improved performance by using structured iteration for targeted content injection.
+
+* **CSS Specificity**: Strategic use of custom classes to adapt and override Bootstrap defaults. ] .column[
+
+<div style="background: var(--code-bg); padding: 20px; border-left: 4px solid var(--primary-pink); border-radius: 4px;"> <h5 style="color: var(--primary-pink); margin-top: 0;">Key Takeaway</h5> <p class="small opacity-75">Separating application logic from UI presentation is vital for scalability and debugging.</p> </div> ] ]
+
+---
+
+## 5. Engineering Roadmap 
+.columns[ .column[
+
+* **Dynamic Inventory* **: Transitioning to a REST API fetch call for real-time availability.
+
+* **Modularization**: Refactoring scripts into separate modules for better code maintainability. ] .column[
+
+* **Asset Optimization**: Implementing Lazy Loading to improve site performance and speed.
+
+* **Personalized UI**: Adding a Skin Quiz for AI-driven product recommendations. ] ]
+
+---
+
+## Thank You!
+
+</textarea>
+
+<script src="https://remarkjs.com/downloads/remark-latest.min.js"></script>
+
+<script> var slideshow = remark.create({ highlightStyle: 'monokai', highlightLines: true, ratio: '16:9' }); </script>
+
+</body> </html>

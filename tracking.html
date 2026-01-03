@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Order Tracking | Pink bubble</title>
+    <link rel="icon" type="image/png" href="logo.title.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="mystyle.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <header class="main-header">
+        <div class="logo"><img src="logo.brand.long2.png" alt="Pink.bubble Brand Logo"></div>
+        <button class="menu-toggle" aria-label="Toggle menu">&#9776;</button>
+        <nav class="desktop-nav">
+            <ul>
+                <li><a href="index.html#home">Home</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle">Shop</a> 
+                    <ul class="dropdown-menu">
+                        <li><a href="shop.html?category=face">Face</a></li>
+                        <li><a href="shop.html?category=eyes">Eyes</a></li>
+                        <li><a href="shop.html?category=lips">Lips</a></li>
+                        <li><a href="shop.html?category=skincare">Skincare</a></li>
+                        <li><a href="shop.html">View All</a></li>
+                    </ul>
+                </li>
+                <li><a href="index.html#bestsellers">Best Sellers</a></li>
+                <li><a href="index.html#sales">Sales</a></li>
+                <li><a href="index.html#about">About Us</a></li>
+                <li><div class="cart-icon">🛒 <span class="cart-count">0</span></div></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="content-wrapper-policy">
+            <h1 class="page-title text-center my-5">Track Your Order</h1>
+            
+            <div class="faq-container" style="text-align: center; max-width: 600px; margin: 0 auto; padding-bottom: 100px;">
+                <p class="mb-4">To track your order, please enter your Order ID in the box below and press the "Track" button. This was given to you on your receipt and in the confirmation email you should have received.</p>
+                
+                <form id="tracking-form" class="mt-4">
+                    <div class="mb-3">
+                        <input type="text" id="order-id" class="form-control py-3" placeholder="Order ID (e.g. #12345)" required>
+                    </div>
+                    <div class="mb-4">
+                        <input type="email" id="billing-email" class="form-control py-3" placeholder="Billing Email" required>
+                    </div>
+                    <button type="submit" class="add-to-cart-btn w-100 py-3">Track Order</button>
+                </form>
+
+                <div id="tracking-result" class="mt-5 p-4 rounded-3 shadow-sm" style="display: none; background-color: #f9f9f9; border: 1px dashed var(--primary-color);">
+                    </div>
+            </div>
+        </div>
+    </main>
+
+          <footer class="main-footer py-5">
+        <div class="container">
+            <div class="row g-4 text-start">
+                <div class="col-6 col-md-3">
+                    <h4>Shops</h4>
+                    <ul class="list-unstyled">
+                        <li><a href="#" id="open-map">Store Locator</a></li>
+                        <li><a href="#" id="open-hours">Opening Hours & Contacts</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3">
+                    <h4>Customer Service</h4>
+                    <ul class="list-unstyled">
+                        <li><a href="shipping.html">Shipping and Returns</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="tracking.html">Order Tracking</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3">
+                    <h4>Terms & Policy</h4>
+                    <ul class="list-unstyled">
+                        <li><a href="policy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Use</a></li>
+                        <li><a href="#" id="open-cookies">Cookie Settings</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-md-3">
+    <h4>Stay Connected</h4>
+    <p class="mb-3">Join the bubble and get 10% off your first order!</p>
+    
+    <form id="newsletter-form" class="mb-3">
+        <div class="input-group">
+            <input type="email" class="form-control" placeholder="Your Email" required>
+            <button type="submit" class="btn btn-primary-custom">Subscribe</button>
+        </div>
+    </form>
+    
+    <div id="subscription-message" style="display:none; color: var(--primary-color); font-weight:bold;" class="mb-3">Welcome! 💕</div>
+
+    <div class="social-links-footer mt-4">
+        <div class="mb-2">
+            <a href="https://www.instagram.com/" class="social-icon"><i class="fab fa-instagram"></i> <span> @pink.bubble_cosmetics</span></a>
+        </div>
+        <div class="mb-2">
+            <a href="https://www.facebook.com/?locale=it_IT" class="social-icon"><i class="fab fa-tiktok"></i> <span>Pink Bubble Cosmetics</span></a>
+        </div>
+        <div class="mb-2">
+            <a href="https://www.tiktok.com/login?redirect_url=https%3A%2F%2Fwww.tiktok.com%2Fit-IT%2F&lang=en&enter_method=mandatory" class="social-icon"><i class="fab fa-facebook"></i> <span>@pink.bubble_cosmetics</span></a>
+        </div>
+    </div>
+</div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="modal-overlay" class="modal-overlay"></div>
+
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="sidebar-header d-flex justify-content-between align-items-center">
+            <h3 class="mb-0">Your Beauty Bag <span class="cart-total-items">(0)</span></h3>
+            <button class="close-modal-trigger"><i class="fa-solid fa-times"></i></button>
+        </div>
+        <div class="cart-items-list"></div>
+        <div class="sidebar-footer p-4">
+            <div class="d-flex justify-content-between mb-3">
+                <span class="fw-bold">Total:</span>
+                <span class="cart-total-price fw-bold">€0.00</span>
+            </div>
+            <button class="checkout-button w-100">Checkout</button>
+        </div>
+    </div>
+
+    <div id="map-modal" class="modal">
+        <div class="modal-header-custom">
+            <h3>Store Locator</h3>
+            <button class="close-modal-trigger"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body-padding">
+            <p class="mb-3 text-muted"><i class="fas fa-map-marker-alt me-2"></i> Via Montenapoleone, 8, Milan</p>
+            <div class="map-container-modal">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2798.123456789!2d9.192!3d45.468!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4786c6afba!2sVia%20Monte%20Napoleone%2C%20Milano!5e0!3m2!1sit!2sit!4v123456789" width="100%" height="220" style="border:0;"></iframe>
+            </div>
+            <a href="#" class="cta-button w-100 text-center">Open in Google Maps</a>
+        </div>
+    </div>
+
+     <div id="hours-modal" class="modal">
+    <div class="modal-header-custom">
+        <h3>Opening Hours & Contacts</h3>
+        <button class="close-modal-trigger"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body-padding">
+        <ul class="hours-list mb-0">
+            <li><span>Monday - Friday</span> <span>09:00 - 19:00</span></li>
+            <li><span>Saturday</span> <span>10:00 - 18:00</span></li>
+            <li><span>Sunday</span> <span>Closed</span></li>
+        </ul>
+
+        <div class="contact-info-modal">
+    <h6 class="small fw-bold text-uppercase mb-3">Reach Out</h6>
+    <p><i class="fas fa-phone"></i> 
+       <a href="tel:+39021234567" class="contact-link">+39 02 123 4567</a>
+    </p>
+    <p><i class="fas fa-envelope"></i> 
+       <a href="mailto:hello@pinkbubble.com" class="contact-link">hello@pinkbubble.com</a>
+    </p>
+</div>
+    </div>
+</div>
+
+    <div id="cookie-modal" class="modal">
+        <div class="modal-header-custom">
+            <h3>Cookie Settings</h3>
+            <button class="close-modal-trigger"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body-padding">
+            <p class="small text-muted mb-4">Manage your preferences for a personalized experience.</p>
+            <div class="cookie-options"> 
+                <div class="d-flex justify-content-between align-items-center mb-3"> 
+                    <div> <h5 class="mb-0 small fw-bold">Necessary Cookies</h5> 
+                <p class="small text-muted mb-0">Required for the site to function.</p> 
+            </div>
+          <div class="form-check form-switch"> 
+            <input class="form-check-input" type="checkbox" checked disabled> 
+        </div> 
+    </div> 
+    <div class="d-flex justify-content-between align-items-center mb-3"> 
+        <div> <h5 class="mb-0 small fw-bold">Analytics</h5> 
+            <p class="small text-muted mb-0">Help us improve our shop.</p> 
+        </div> 
+        <div class="form-check form-switch"> 
+            <input class="form-check-input" type="checkbox" id="cookie-analytics"> 
+        </div> 
+    </div>
+            <button class="add-to-cart-btn w-100 mt-3" id="save-cookies">Save Preferences</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
